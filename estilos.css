@@ -1,0 +1,391 @@
+/* ==========================================================================
+   RAIMON RETRO STORE - HOJA DE ESTILOS PRINCIPAL (CSS3 PURO)
+   ========================================================================== */
+
+:root {
+  /* Paleta temática inspirada en el Raimon */
+  --color-azul-raimon: #0f2c59;
+  --color-azul-oscuro: #081833;
+  --color-amarillo-rayo: #facc15;
+  --color-amarillo-oscuro: #eab308;
+  --color-rojo-acento: #dc2626;
+  --color-fondo: #f4f7fb;
+  --color-superficie: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-secundario: #475569;
+  --color-borde: #cbd5e1;
+
+  /* Estados de validación de formulario */
+  --color-valido: #15803d;
+  --color-valido-fondo: #f0fdf4;
+  --color-invalido: #b91c1c;
+  --color-invalido-fondo: #fef2f2;
+
+  /* Medidas, bordes y transiciones */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radio: 8px;
+  --sombra: 0 4px 14px rgba(15, 44, 89, 0.08);
+  --transicion-corta: 0.2s ease;
+  --transicion-media: 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   CABECERA, LOGO (.marca) Y MENÚ DE NAVEGACIÓN (nav)
+   ========================================================================== */
+
+header {
+  background-color: var(--color-azul-raimon);
+  color: #ffffff;
+  border-bottom: 4px solid var(--color-amarillo-rayo);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.marca {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radio);
+  transition: transform var(--transicion-corta);
+}
+
+.marca a:hover {
+  transform: scale(1.05);
+}
+
+.marca a:active {
+  transform: scale(0.96);
+}
+
+.marca img {
+  border-radius: 6px;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: 0.3px;
+  color: var(--color-amarillo-rayo);
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 0.85rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radio);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color var(--transicion-corta), color var(--transicion-corta), transform var(--transicion-corta);
+}
+
+nav a:hover {
+  background-color: var(--color-amarillo-rayo);
+  color: var(--color-azul-oscuro);
+}
+
+nav a:active {
+  background-color: var(--color-rojo-acento);
+  color: #ffffff;
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   CUERPO PRINCIPAL (main) Y SECCIONES
+   ========================================================================== */
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+main section {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+main h2 {
+  margin-top: 0;
+  color: var(--color-azul-raimon);
+}
+
+/* ==========================================================================
+   BOTONES, ENLACES Y BOTÓN VOLVER ARRIBA (.volver-arriba)
+   ========================================================================== */
+
+a {
+  color: var(--color-azul-raimon);
+  transition: color var(--transicion-corta);
+}
+
+a:hover {
+  color: var(--color-rojo-acento);
+}
+
+a:active {
+  color: var(--color-amarillo-oscuro);
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--color-azul-raimon);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion-corta), color var(--transicion-corta), transform var(--transicion-corta);
+}
+
+.boton:hover {
+  background-color: var(--color-amarillo-rayo);
+  color: var(--color-azul-oscuro);
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  background-color: var(--color-rojo-acento);
+  color: #ffffff;
+  transform: scale(0.96);
+}
+
+.volver-arriba {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-azul-raimon);
+  color: var(--color-amarillo-rayo);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion-media), background-color var(--transicion-corta), color var(--transicion-corta);
+}
+
+.volver-arriba:hover {
+  transform: translateY(-6px);
+  background-color: var(--color-amarillo-rayo);
+  color: var(--color-azul-oscuro);
+}
+
+.volver-arriba:active {
+  transform: translateY(-2px) scale(0.95);
+  background-color: var(--color-rojo-acento);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   TARJETAS DEL CATÁLOGO (PARA CATALOGO.HTML)
+   ========================================================================== */
+
+.catalogo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.tarjeta-juego {
+  flex: 1 1 260px;
+  max-width: 360px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transicion-media), box-shadow var(--transicion-media);
+}
+
+.tarjeta-juego:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 24px rgba(15, 44, 89, 0.16);
+}
+
+.tarjeta-juego.destacado {
+  border: 2px solid var(--color-amarillo-oscuro);
+  background-color: #fffef5;
+}
+
+.tarjeta-juego img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   TABLAS CON THEAD, TBODY Y TFOOT (PARA PÁGINAS DE DETALLE)
+   ========================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+thead {
+  background-color: var(--color-azul-raimon);
+  color: #ffffff;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-borde);
+  transition: background-color var(--transicion-corta);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eef3f9;
+}
+
+tbody tr:hover {
+  background-color: #fef9c3;
+}
+
+tfoot {
+  background-color: #e2e8f0;
+  font-weight: 700;
+  border-top: 2px solid var(--color-azul-raimon);
+}
+
+/* ==========================================================================
+   FORMULARIO Y ESTADOS DE VALIDACIÓN (PARA CONTACTO.HTML)
+   ========================================================================== */
+
+form {
+  max-width: 650px;
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  border: 2px solid var(--color-borde);
+  background-color: var(--color-superficie);
+  transition: border-color var(--transicion-media), background-color var(--transicion-media);
+}
+
+form:valid {
+  border-color: var(--color-valido);
+  background-color: var(--color-valido-fondo);
+}
+
+form:has(:invalid:not(:placeholder-shown)),
+form:has(:invalid:focus) {
+  border-color: var(--color-invalido);
+  background-color: var(--color-invalido-fondo);
+}
+
+.campo {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #ffffff;
+  transition: border-color var(--transicion-corta);
+}
+
+.campo input:valid,
+.campo select:valid,
+.campo textarea:valid {
+  border-color: var(--color-valido);
+}
+
+.campo input:invalid,
+.campo select:invalid,
+.campo textarea:invalid {
+  border-color: var(--color-invalido);
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA (footer)
+   ========================================================================== */
+
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1.25rem;
+  background-color: var(--color-azul-oscuro);
+  color: #e2e8f0;
+  text-align: center;
+  border-top: 3px solid var(--color-amarillo-rayo);
+}
+
+footer p {
+  margin: 0;
+}
