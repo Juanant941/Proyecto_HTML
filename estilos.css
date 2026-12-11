@@ -1,32 +1,39 @@
 /* ==========================================================================
-   RAIMON RETRO STORE - HOJA DE ESTILOS PRINCIPAL (CSS3 PURO)
+   RAIMON RETRO STORE - CSS PÁGINA PRINCIPAL (HTML5 + CSS3 PURO)
    ========================================================================== */
 
+  .marca img {
+  width: 100%;
+  max-width: 460px; /* Limita el ancho para que no se estire tanto */
+  height: 55px;     /* Reduce la altura de la cabecera */
+  margin: 0 auto;   /* Centra el logo horizontalmente */
+  object-fit: contain; /* Muestra el logo entero sin recortarlo */
+  border-radius: var(--radio);
+}
+   /* Imagen hero-banner.jpg de fondo en toda la página principal, con acabado claro */
+body.pagina-inicio {
+  background-image:
+    linear-gradient(rgba(244, 247, 251, 0.90), rgba(244, 247, 251, 0.92)),
+    url("../img/hero-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 :root {
-  /* Paleta temática inspirada en el Raimon */
-  --color-azul-raimon: #0f2c59;
-  --color-azul-oscuro: #081833;
-  --color-amarillo-rayo: #facc15;
-  --color-amarillo-oscuro: #eab308;
-  --color-rojo-acento: #dc2626;
-  --color-fondo: #f4f7fb;
-  --color-superficie: #ffffff;
-  --color-texto: #0f172a;
-  --color-texto-secundario: #475569;
-  --color-borde: #cbd5e1;
-
-  /* Estados de validación de formulario */
-  --color-valido: #15803d;
-  --color-valido-fondo: #f0fdf4;
-  --color-invalido: #b91c1c;
-  --color-invalido-fondo: #fef2f2;
-
-  /* Medidas, bordes y transiciones */
-  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --azul-raimon: #0f2c59;
+  --azul-oscuro: #081833;
+  --amarillo-rayo: #facc15;
+  --amarillo-oscuro: #eab308;
+  --rojo-acento: #dc2626;
+  --fondo: #f4f7fb;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --borde: #cbd5e1;
   --radio: 8px;
-  --sombra: 0 4px 14px rgba(15, 44, 89, 0.08);
-  --transicion-corta: 0.2s ease;
-  --transicion-media: 0.3s ease;
+  --sombra: 0 6px 18px rgba(15, 44, 89, 0.1);
+  --trans-rapida: 0.2s ease;
+  --trans-media: 0.3s ease;
 }
 
 html {
@@ -42,10 +49,10 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--fuente-base);
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
   line-height: 1.6;
+  background-color: var(--fondo);
 }
 
 img,
@@ -56,13 +63,13 @@ iframe {
 }
 
 /* ==========================================================================
-   CABECERA, LOGO (.marca) Y MENÚ DE NAVEGACIÓN (nav)
+   CABECERA, LOGO DE IZQUIERDA A DERECHA Y MENÚ
    ========================================================================== */
 
 header {
-  background-color: var(--color-azul-raimon);
+  background-color: var(--azul-raimon);
   color: #ffffff;
-  border-bottom: 4px solid var(--color-amarillo-rayo);
+  border-bottom: 4px solid var(--amarillo-rayo);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -73,40 +80,45 @@ header {
   margin: 0 auto;
   padding: 0.75rem 1.25rem 0.25rem;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 .marca a {
-  display: inline-flex;
-  align-items: center;
+  display: block;
+  width: 100%;
   border-radius: var(--radio);
-  transition: transform var(--transicion-corta);
+  overflow: hidden;
+  transition: transform var(--trans-rapida);
 }
 
 .marca a:hover {
-  transform: scale(1.05);
+  transform: scale(1.01);
 }
 
 .marca a:active {
-  transform: scale(0.96);
+  transform: scale(0.99);
 }
 
 .marca img {
-  border-radius: 6px;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--radio);
 }
 
 .marca h1 {
   margin: 0;
-  font-size: 1.35rem;
-  letter-spacing: 0.3px;
-  color: var(--color-amarillo-rayo);
+  font-size: 1.4rem;
+  color: var(--amarillo-rayo);
+  text-align: center;
 }
 
 nav {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.5rem 1.25rem 0.85rem;
+  padding: 0.4rem 1.25rem 0.85rem;
 }
 
 nav ul {
@@ -115,32 +127,38 @@ nav ul {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
 nav a {
   display: inline-block;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radio);
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
-  transition: background-color var(--transicion-corta), color var(--transicion-corta), transform var(--transicion-corta);
+  transition: background-color var(--trans-rapida), color var(--trans-rapida), transform var(--trans-rapida);
 }
 
 nav a:hover {
-  background-color: var(--color-amarillo-rayo);
-  color: var(--color-azul-oscuro);
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
 }
 
 nav a:active {
-  background-color: var(--color-rojo-acento);
+  background-color: var(--rojo-acento);
   color: #ffffff;
   transform: scale(0.96);
 }
 
+nav a.activo {
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+}
+
 /* ==========================================================================
-   CUERPO PRINCIPAL (main) Y SECCIONES
+   CUERPO PRINCIPAL Y SECCIONES DE INICIO
    ========================================================================== */
 
 main {
@@ -150,61 +168,134 @@ main {
 }
 
 main section {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--borde);
   border-radius: var(--radio);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: var(--sombra);
 }
 
-main h2 {
+h2,
+h3 {
   margin-top: 0;
-  color: var(--color-azul-raimon);
+  color: var(--azul-raimon);
+}
+
+/* Sección Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-contenido {
+  flex: 1 1 340px;
+}
+
+.hero-imagen {
+  flex: 1 1 320px;
+}
+
+.hero-imagen img {
+  width: 100%;
+  border-radius: var(--radio);
+  border: 2px solid var(--amarillo-rayo);
+  transition: transform var(--trans-media);
+}
+
+.hero-imagen img:hover {
+  transform: scale(1.02);
+}
+
+.botones-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Resumen de tarjetas */
+.resumen-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.resumen-tarjeta {
+  flex: 1 1 250px;
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--trans-media), border-color var(--trans-rapida), box-shadow var(--trans-media);
+}
+
+.resumen-tarjeta:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--azul-raimon);
+  box-shadow: var(--sombra);
+}
+
+/* Enlaces externos */
+.enlace-externo-caja ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.enlace-externo-caja li {
+  margin-bottom: 0.4rem;
 }
 
 /* ==========================================================================
-   BOTONES, ENLACES Y BOTÓN VOLVER ARRIBA (.volver-arriba)
+   ENLACES, BOTONES Y BOTÓN VOLVER ARRIBA
    ========================================================================== */
 
 a {
-  color: var(--color-azul-raimon);
-  transition: color var(--transicion-corta);
+  color: var(--azul-raimon);
+  transition: color var(--trans-rapida);
 }
 
 a:hover {
-  color: var(--color-rojo-acento);
+  color: var(--rojo-acento);
 }
 
 a:active {
-  color: var(--color-amarillo-oscuro);
+  color: var(--amarillo-oscuro);
 }
 
 .boton {
   display: inline-block;
-  margin-top: 0.5rem;
-  margin-right: 0.5rem;
-  padding: 0.65rem 1.15rem;
+  padding: 0.65rem 1.2rem;
   border: none;
   border-radius: var(--radio);
-  background-color: var(--color-azul-raimon);
+  background-color: var(--azul-raimon);
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--transicion-corta), color var(--transicion-corta), transform var(--transicion-corta);
+  transition: background-color var(--trans-rapida), color var(--trans-rapida), transform var(--trans-rapida);
 }
 
 .boton:hover {
-  background-color: var(--color-amarillo-rayo);
-  color: var(--color-azul-oscuro);
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
   transform: translateY(-2px);
 }
 
 .boton:active {
-  background-color: var(--color-rojo-acento);
+  background-color: var(--rojo-acento);
   color: #ffffff;
   transform: scale(0.96);
+}
+
+.boton-secundario {
+  background-color: var(--rojo-acento);
 }
 
 .volver-arriba {
@@ -213,179 +304,47 @@ a:active {
   bottom: 1.5rem;
   padding: 0.65rem 1rem;
   border-radius: 999px;
-  background-color: var(--color-azul-raimon);
-  color: var(--color-amarillo-rayo);
+  background-color: var(--azul-raimon);
+  color: var(--amarillo-rayo);
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--sombra);
-  transition: transform var(--transicion-media), background-color var(--transicion-corta), color var(--transicion-corta);
+  transition: transform var(--trans-media), background-color var(--trans-rapida), color var(--trans-rapida);
 }
 
 .volver-arriba:hover {
   transform: translateY(-6px);
-  background-color: var(--color-amarillo-rayo);
-  color: var(--color-azul-oscuro);
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
 }
 
 .volver-arriba:active {
   transform: translateY(-2px) scale(0.95);
-  background-color: var(--color-rojo-acento);
+  background-color: var(--rojo-acento);
   color: #ffffff;
 }
 
 /* ==========================================================================
-   TARJETAS DEL CATÁLOGO (PARA CATALOGO.HTML)
-   ========================================================================== */
-
-.catalogo-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.tarjeta-juego {
-  flex: 1 1 260px;
-  max-width: 360px;
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  padding: 1rem;
-  box-shadow: var(--sombra);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform var(--transicion-media), box-shadow var(--transicion-media);
-}
-
-.tarjeta-juego:hover {
-  transform: scale(1.03);
-  box-shadow: 0 10px 24px rgba(15, 44, 89, 0.16);
-}
-
-.tarjeta-juego.destacado {
-  border: 2px solid var(--color-amarillo-oscuro);
-  background-color: #fffef5;
-}
-
-.tarjeta-juego img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-}
-
-/* ==========================================================================
-   TABLAS CON THEAD, TBODY Y TFOOT (PARA PÁGINAS DE DETALLE)
-   ========================================================================== */
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--color-superficie);
-  border-radius: var(--radio);
-  overflow: hidden;
-  box-shadow: var(--sombra);
-}
-
-thead {
-  background-color: var(--color-azul-raimon);
-  color: #ffffff;
-}
-
-th,
-td {
-  padding: 0.85rem 1rem;
-  text-align: left;
-}
-
-tbody tr {
-  border-bottom: 1px solid var(--color-borde);
-  transition: background-color var(--transicion-corta);
-}
-
-tbody tr:nth-child(even) {
-  background-color: #eef3f9;
-}
-
-tbody tr:hover {
-  background-color: #fef9c3;
-}
-
-tfoot {
-  background-color: #e2e8f0;
-  font-weight: 700;
-  border-top: 2px solid var(--color-azul-raimon);
-}
-
-/* ==========================================================================
-   FORMULARIO Y ESTADOS DE VALIDACIÓN (PARA CONTACTO.HTML)
-   ========================================================================== */
-
-form {
-  max-width: 650px;
-  padding: 1.5rem;
-  border-radius: var(--radio);
-  border: 2px solid var(--color-borde);
-  background-color: var(--color-superficie);
-  transition: border-color var(--transicion-media), background-color var(--transicion-media);
-}
-
-form:valid {
-  border-color: var(--color-valido);
-  background-color: var(--color-valido-fondo);
-}
-
-form:has(:invalid:not(:placeholder-shown)),
-form:has(:invalid:focus) {
-  border-color: var(--color-invalido);
-  background-color: var(--color-invalido-fondo);
-}
-
-.campo {
-  margin-bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.campo input,
-.campo select,
-.campo textarea {
-  padding: 0.65rem 0.8rem;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  font-family: inherit;
-  font-size: 1rem;
-  background-color: #ffffff;
-  transition: border-color var(--transicion-corta);
-}
-
-.campo input:valid,
-.campo select:valid,
-.campo textarea:valid {
-  border-color: var(--color-valido);
-}
-
-.campo input:invalid,
-.campo select:invalid,
-.campo textarea:invalid {
-  border-color: var(--color-invalido);
-}
-
-/* ==========================================================================
-   PIE DE PÁGINA (footer)
+   PIE DE PÁGINA
    ========================================================================== */
 
 footer {
   margin-top: 3rem;
   padding: 1.5rem 1.25rem;
-  background-color: var(--color-azul-oscuro);
+  background-color: var(--azul-oscuro);
   color: #e2e8f0;
   text-align: center;
-  border-top: 3px solid var(--color-amarillo-rayo);
+  border-top: 3px solid var(--amarillo-rayo);
 }
 
 footer p {
-  margin: 0;
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: var(--amarillo-rayo);
+}
+
+footer a:hover {
+  color: #ffffff;
 }
