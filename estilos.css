@@ -1,25 +1,7 @@
 /* ==========================================================================
-   RAIMON RETRO STORE - CSS PÁGINA PRINCIPAL (HTML5 + CSS3 PURO)
+   RAIMON RETRO STORE - CSS GENERAL Y PÁGINA PRINCIPAL (HTML5 + CSS3 PURO)
    ========================================================================== */
 
-  .marca img {
-  width: 100%;
-  max-width: 460px; /* Limita el ancho para que no se estire tanto */
-  height: 55px;     /* Reduce la altura de la cabecera */
-  margin: 0 auto;   /* Centra el logo horizontalmente */
-  object-fit: contain; /* Muestra el logo entero sin recortarlo */
-  border-radius: var(--radio);
-}
-   /* Imagen hero-banner.jpg de fondo en toda la página principal, con acabado claro */
-body.pagina-inicio {
-  background-image:
-    linear-gradient(rgba(244, 247, 251, 0.90), rgba(244, 247, 251, 0.92)),
-    url("../img/hero-banner.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
 :root {
   --azul-raimon: #0f2c59;
   --azul-oscuro: #081833;
@@ -53,6 +35,14 @@ body {
   color: var(--texto);
   line-height: 1.6;
   background-color: var(--fondo);
+  /* Fondo claro con la imagen hero-banner.jpg */
+  background-image:
+    linear-gradient(rgba(244, 247, 251, 0.90), rgba(244, 247, 251, 0.92)),
+    url("../img/hero-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 img,
@@ -63,7 +53,7 @@ iframe {
 }
 
 /* ==========================================================================
-   CABECERA, LOGO DE IZQUIERDA A DERECHA Y MENÚ
+   CABECERA, LOGO Y MENÚ
    ========================================================================== */
 
 header {
@@ -78,39 +68,41 @@ header {
 .marca {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.75rem 1.25rem 0.25rem;
+  padding: 0.65rem 1.25rem 0.25rem;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .marca a {
-  display: block;
+  display: inline-block;
   width: 100%;
+  max-width: 420px;
   border-radius: var(--radio);
   overflow: hidden;
   transition: transform var(--trans-rapida);
 }
 
 .marca a:hover {
-  transform: scale(1.01);
+  transform: scale(1.02);
 }
 
 .marca a:active {
-  transform: scale(0.99);
+  transform: scale(0.98);
 }
 
 .marca img {
   width: 100%;
-  height: 90px;
-  object-fit: cover;
+  height: 52px;
+  margin: 0 auto;
+  object-fit: contain;
   border-radius: var(--radio);
 }
 
 .marca h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: var(--amarillo-rayo);
   text-align: center;
 }
@@ -237,114 +229,6 @@ h3 {
 }
 
 .resumen-tarjeta:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: var(--azul-raimon);
-  box-shadow: var(--sombra);
-}
-
-/* Enlaces externos */
-.enlace-externo-caja ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
-.enlace-externo-caja li {
-  margin-bottom: 0.4rem;
-}
-
-/* ==========================================================================
-   ENLACES, BOTONES Y BOTÓN VOLVER ARRIBA
-   ========================================================================== */
-
-a {
-  color: var(--azul-raimon);
-  transition: color var(--trans-rapida);
-}
-
-a:hover {
-  color: var(--rojo-acento);
-}
-
-a:active {
-  color: var(--amarillo-oscuro);
-}
-
-.boton {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
-  border: none;
-  border-radius: var(--radio);
-  background-color: var(--azul-raimon);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--trans-rapida), color var(--trans-rapida), transform var(--trans-rapida);
-}
-
-.boton:hover {
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-  transform: translateY(-2px);
-}
-
-.boton:active {
-  background-color: var(--rojo-acento);
-  color: #ffffff;
-  transform: scale(0.96);
-}
-
-.boton-secundario {
-  background-color: var(--rojo-acento);
-}
-
-.volver-arriba {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  background-color: var(--azul-raimon);
-  color: var(--amarillo-rayo);
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--sombra);
-  transition: transform var(--trans-media), background-color var(--trans-rapida), color var(--trans-rapida);
-}
-
-.volver-arriba:hover {
-  transform: translateY(-6px);
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-}
-
-.volver-arriba:active {
-  transform: translateY(-2px) scale(0.95);
-  background-color: var(--rojo-acento);
-  color: #ffffff;
-}
-
-/* ==========================================================================
-   PIE DE PÁGINA
-   ========================================================================== */
-
-footer {
-  margin-top: 3rem;
-  padding: 1.5rem 1.25rem;
-  background-color: var(--azul-oscuro);
-  color: #e2e8f0;
-  text-align: center;
-  border-top: 3px solid var(--amarillo-rayo);
-}
-
-footer p {
-  margin: 0.25rem 0;
-}
-
-footer a {
-  color: var(--amarillo-rayo);
-}
-
-footer a:hover {
-  color: #ffffff;
+  transform: scale(1.02);
+  border-color: var(--amarillo-rayo);
 }

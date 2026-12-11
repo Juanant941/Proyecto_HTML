@@ -1,0 +1,158 @@
+/* ==========================================================================
+   RAIMON RETRO STORE - CSS DEL CATÁLOGO (HTML5 + CSS3 PURO)
+   ========================================================================== */
+
+.encabezado-catalogo p {
+  margin-bottom: 0;
+  color: var(--texto);
+}
+
+/* Contenedor adaptable de tarjetas */
+.catalogo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Tarjeta individual de juego */
+.tarjeta-juego {
+  flex: 1 1 250px;
+  max-width: 360px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    transform var(--trans-media),
+    box-shadow var(--trans-media),
+    border-color var(--trans-rapida);
+}
+
+.tarjeta-juego:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(15, 44, 89, 0.16);
+  border-color: var(--azul-raimon);
+}
+
+.tarjeta-juego:active {
+  transform: scale(0.99);
+}
+
+/* Resaltado especial para los 2 juegos destacados */
+.tarjeta-juego.destacado {
+  border: 2px solid var(--amarillo-oscuro);
+  background-color: #fffef5;
+}
+
+.tarjeta-juego.destacado:hover {
+  border-color: var(--rojo-acento);
+}
+
+.etiqueta-destacado {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--amarillo-oscuro);
+  margin-bottom: 0.65rem;
+}
+
+/* Imagen dentro de cada tarjeta */
+.tarjeta-juego img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--borde);
+  transition: transform var(--trans-media);
+}
+
+.tarjeta-juego:hover img {
+  transform: scale(1.02);
+}
+
+/* Contenido y datos del juego */
+.tarjeta-contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.tarjeta-contenido h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.1rem;
+  color: var(--azul-raimon);
+}
+
+.tarjeta-contenido p {
+  margin: 0.22rem 0;
+  font-size: 0.94rem;
+}
+
+.precio {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--azul-raimon);
+}
+
+/* Botón o insignia inferior de la tarjeta */
+.boton-tarjeta {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radio);
+  background-color: var(--azul-raimon);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition:
+    background-color var(--trans-rapida),
+    color var(--trans-rapida),
+    transform var(--trans-rapida);
+}
+
+.boton-tarjeta:hover {
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+  transform: translateY(-2px);
+}
+
+.boton-tarjeta:active {
+  background-color: var(--rojo-acento);
+  color: #ffffff;
+  transform: scale(0.96);
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.65rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge.disponible {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge.agotado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
