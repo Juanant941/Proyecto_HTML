@@ -1,13 +1,163 @@
 /* ==========================================================================
-   RAIMON RETRO STORE - CSS DEL CATÁLOGO (HTML5 + CSS3 PURO)
+   RAIMON RETRO STORE - CSS CATÁLOGO (HTML5 + CSS3 PURO)
    ========================================================================== */
 
-.encabezado-catalogo p {
-  margin-bottom: 0;
-  color: var(--texto);
+:root {
+  --azul-raimon: #0f2c59;
+  --azul-oscuro: #081833;
+  --amarillo-rayo: #facc15;
+  --amarillo-oscuro: #eab308;
+  --rojo-acento: #dc2626;
+  --fondo: #f4f7fb;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --borde: #cbd5e1;
+  --radio: 8px;
+  --sombra: 0 6px 18px rgba(15, 44, 89, 0.1);
+  --trans-rapida: 0.2s ease;
+  --trans-media: 0.3s ease;
 }
 
-/* Contenedor adaptable de tarjetas */
+html {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+  background-color: var(--fondo);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Cabecera, logo y navegación */
+header {
+  background-color: var(--azul-raimon);
+  color: #ffffff;
+  border-bottom: 4px solid var(--amarillo-rayo);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.marca {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.marca a {
+  display: inline-block;
+  border-radius: var(--radio);
+  transition: transform var(--trans-rapida);
+}
+
+.marca a:hover {
+  transform: scale(1.04);
+}
+
+.marca a:active {
+  transform: scale(0.96);
+}
+
+.marca img {
+  border-radius: 6px;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--amarillo-rayo);
+  text-align: center;
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.4rem 1.25rem 0.85rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radio);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    background-color var(--trans-rapida),
+    color var(--trans-rapida),
+    transform var(--trans-rapida);
+}
+
+nav a:hover {
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+}
+
+nav a:active {
+  background-color: var(--rojo-acento);
+  color: #ffffff;
+  transform: scale(0.96);
+}
+
+nav a.activo {
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+}
+
+/* Contenedor principal y encabezado del catálogo */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+.encabezado-catalogo {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.encabezado-catalogo h2 {
+  margin: 0 0 0.4rem;
+  color: var(--azul-raimon);
+}
+
+.encabezado-catalogo p {
+  margin: 0;
+}
+
+/* Cuadrícula adaptable de tarjetas */
 .catalogo-grid {
   display: flex;
   flex-wrap: wrap;
@@ -15,11 +165,11 @@
   align-items: stretch;
 }
 
-/* Tarjeta individual de juego */
+/* Tarjeta de juego */
 .tarjeta-juego {
   flex: 1 1 250px;
   max-width: 360px;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   padding: 1rem;
@@ -43,7 +193,7 @@
   transform: scale(0.99);
 }
 
-/* Resaltado especial para los 2 juegos destacados */
+/* Destacados JAP y EU */
 .tarjeta-juego.destacado {
   border: 2px solid var(--amarillo-oscuro);
   background-color: #fffef5;
@@ -67,10 +217,9 @@
   margin-bottom: 0.65rem;
 }
 
-/* Imagen dentro de cada tarjeta */
 .tarjeta-juego img {
   width: 100%;
-  height: 165px;
+  height: 170px;
   object-fit: cover;
   border-radius: 6px;
   margin-bottom: 0.8rem;
@@ -82,7 +231,6 @@
   transform: scale(1.02);
 }
 
-/* Contenido y datos del juego */
 .tarjeta-contenido {
   display: flex;
   flex-direction: column;
@@ -90,25 +238,37 @@
 }
 
 .tarjeta-contenido h3 {
-  margin-bottom: 0.45rem;
-  font-size: 1.1rem;
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
   color: var(--azul-raimon);
 }
 
 .tarjeta-contenido p {
-  margin: 0.22rem 0;
-  font-size: 0.94rem;
+  margin: 0.2rem 0;
+  font-size: 0.93rem;
+}
+
+.plataforma {
+  font-weight: 600;
+}
+
+.tipo {
+  color: #475569;
+}
+
+.valoracion {
+  font-weight: 600;
 }
 
 .precio {
   margin-top: auto;
   padding-top: 0.65rem;
-  font-size: 1.15rem;
+  font-size: 1.15rem !important;
   font-weight: 800;
   color: var(--azul-raimon);
 }
 
-/* Botón o insignia inferior de la tarjeta */
+/* Botón en destacados */
 .boton-tarjeta {
   display: inline-block;
   margin-top: 0.65rem;
@@ -137,6 +297,7 @@
   transform: scale(0.96);
 }
 
+/* Insignias de estado */
 .badge {
   display: inline-block;
   align-self: flex-start;
@@ -155,4 +316,59 @@
 .badge.agotado {
   background-color: #fee2e2;
   color: #991b1b;
+}
+
+/* Botón flotante volver arriba */
+.volver-arriba {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background-color: var(--azul-raimon);
+  color: var(--amarillo-rayo);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition:
+    transform var(--trans-media),
+    background-color var(--trans-rapida),
+    color var(--trans-rapida);
+}
+
+.volver-arriba:hover {
+  transform: translateY(-6px);
+  background-color: var(--amarillo-rayo);
+  color: var(--azul-oscuro);
+}
+
+.volver-arriba:active {
+  transform: translateY(-2px) scale(0.95);
+  background-color: var(--rojo-acento);
+  color: #ffffff;
+}
+
+/* Pie de página */
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1.25rem;
+  background-color: var(--azul-oscuro);
+  color: #e2e8f0;
+  text-align: center;
+  border-top: 3px solid var(--amarillo-rayo);
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: var(--amarillo-rayo);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
