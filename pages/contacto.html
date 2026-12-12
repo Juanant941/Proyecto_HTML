@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Raimon Retro Store</title>
+    <!-- Como este archivo está dentro de /pages/, subimos un nivel (../) para enlazar estilos.css -->
+    <link rel="stylesheet" href="../estilos.css">
+</head>
+<!-- id="top" sirve como destino para el botón "↑ Arriba" -->
+<body id="top">
+
+    <!-- Cabecera común de la tienda -->
+    <header>
+        <div class="marca">
+            <!-- ../index.html vuelve al inicio (que está en la raíz del proyecto) -->
+            <a href="../index.html">
+                <!-- ../img/... apunta a la carpeta img de la raíz; revisa que el nombre coincida exacto en GitHub -->
+                <img src="../img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store">
+            </a>
+            <h1>Raimon Retro Store</h1>
+        </div>
+
+        <!-- Menú principal: los enlaces a otras páginas de /pages/ van directos (sin pages/ delante) -->
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="detalle-1.html">Destacado JAP</a></li>
+                <li><a href="detalle-2.html">Destacado EU</a></li>
+                <!-- La clase "activo" marca la pestaña actual en el menú -->
+                <li><a href="contacto.html" class="activo">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main>
+        <!-- Sección del formulario de contacto, venta o intercambio -->
+        <section>
+            <h2>Contacto, Tasación e Intercambios</h2>
+            <p>¿Buscas un cartucho concreto, quieres tasar tus juegos de Nintendo DS, 3DS o Wii o proponer un intercambio? Rellena el formulario y te responderemos lo antes posible.</p>
+
+            <!-- action="#" evita enviar a otra ruta inexistente al ser una web estática -->
+            <form class="formulario-contacto" action="#" method="post">
+                <!-- Campo nombre: obligatorio y filtrado por patrón de letras y espacios -->
+                <div class="campo-grupo">
+                    <label for="nombre">Nombre completo *</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Mark Evans"
+                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{2,60}"
+                        required
+                    >
+                    <span class="ayuda-campo">Solo letras y espacios (mínimo 2 caracteres).</span>
+                </div>
+
+                <!-- Campo correo electrónico: obligatorio y validado como email -->
+                <div class="campo-grupo">
+                    <label for="email">Correo electrónico *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="jugador@raimonstore.es"
+                        required
+                    >
+                </div>
+
+                <!-- Campo teléfono: opcional; si se rellena, exige 9 dígitos -->
+                <div class="campo-grupo">
+                    <label for="telefono">Teléfono de contacto (opcional)</label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        placeholder="612345678"
+                        pattern="[0-9]{9}"
+                    >
+                    <span class="ayuda-campo">Formato de 9 dígitos sin espacios.</span>
+                </div>
+
+                <!-- Desplegable de tipo de consulta: el value="" vacío obliga a elegir una opción -->
+                <div class="campo-grupo">
+                    <label for="operacion">Tipo de consulta *</label>
+                    <select id="operacion" name="operacion" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="compra">Comprar un juego del catálogo</option>
+                        <option value="venta">Vender o tasar mis juegos</option>
+                        <option value="intercambio">Proponer un intercambio</option>
+                        <option value="duda">Consulta general sobre ediciones JAP / EU</option>
+                    </select>
+                </div>
+
+                <!-- Área de texto: obligatoria y con mínimo de 10 caracteres -->
+                <div class="campo-grupo">
+                    <label for="mensaje">Detalles del juego o mensaje *</label>
+                    <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="5"
+                        minlength="10"
+                        placeholder="Indica el título, consola, región (JAP / EUR) y estado (con caja, manual, cartucho suelto)..."
+                        required
+                    ></textarea>
+                    <span class="ayuda-campo">Escribe al menos 10 caracteres.</span>
+                </div>
+
+                <!-- Botones para enviar o vaciar los campos del formulario -->
+                <div class="botones-grupo">
+                    <button type="submit" class="boton">Enviar Consulta</button>
+                    <button type="reset" class="boton boton-secundario">Limpiar Campos</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Información adicional de horarios y plataformas -->
+        <section>
+            <h3>Información de la Tienda</h3>
+            <p><strong>Horario de atención:</strong> Lunes a viernes de 10:00 a 20:00 h y sábados de 10:00 a 14:00 h.</p>
+            <p><strong>Sistemas admitidos:</strong> Nintendo DS, Nintendo 3DS, Nintendo Wii, Nintendo Switch, PS5 y PC.</p>
+        </section>
+    </main>
+
+    <!-- Botón flotante que sube hasta #top -->
+    <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
+
+    <!-- Pie de página común -->
+    <footer>
+        <p>Raimon Retro Store &copy; 2026.</p>
+        <p><a href="../index.html">Inicio</a> | <a href="catalogo.html">Catálogo</a> | <a href="contacto.html">Contacto</a></p>
+    </footer>
+
+</body>
+</html>

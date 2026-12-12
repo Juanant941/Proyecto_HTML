@@ -4,17 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destacado JAP: Inazuma Eleven: Victory Road | Raimon Retro Store</title>
+    <!-- Como detalle-1.html está en /pages/, subimos un nivel (../) para cargar estilos.css -->
     <link rel="stylesheet" href="../estilos.css">
 </head>
+<!-- id="top" actúa como ancla para el botón "↑ Arriba" -->
 <body id="top">
 
+    <!-- Cabecera común de la tienda -->
     <header>
         <div class="marca">
+            <!-- Enlace a la portada principal (en la raíz) -->
             <a href="../index.html">
+                <!-- Logo desde /pages/ hacia /img/ -->
                 <img src="../img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store">
             </a>
             <h1>Raimon Retro Store</h1>
         </div>
+
+        <!-- Menú principal; "activo" marca esta página dentro de /pages/ -->
         <nav aria-label="Navegación principal">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
@@ -26,14 +33,20 @@
         </nav>
     </header>
 
+    <!-- Contenido principal de la ficha detallada -->
     <main>
+        <!-- Bloque superior con insignia, portada y ficha técnica del juego -->
         <section>
             <span class="etiqueta-destacado">★ DESTACADO JAP</span>
             <h2>Inazuma Eleven: Victory Road</h2>
+
+            <!-- Contenedor de dos columnas: portada a la izquierda e información a la derecha -->
             <div class="detalle-cabecera">
                 <div class="detalle-portada">
                     <img src="../img/juego-victory-road.jpg" alt="Portada de Inazuma Eleven: Victory Road">
                 </div>
+
+                <!-- Datos clave, descripción y botones de acción -->
                 <div class="detalle-info">
                     <p><strong>Plataformas:</strong> Nintendo Switch / PS5 / PC</p>
                     <p><strong>Región / Edición:</strong> Lanzamiento global con voces japonesas e inglesas y subtítulos en varios idiomas</p>
@@ -41,6 +54,8 @@
                     <p><strong>Valoración:</strong> ⭐ 9.8/10</p>
                     <p class="precio">Desde 59,99 €</p>
                     <p>La nueva entrega de LEVEL-5 reúne una plantilla histórica con más de 4.500 jugadores de toda la saga, combates tácticos renovados y modo historia con nuevo protagonista.</p>
+
+                    <!-- Botones hacia el formulario de contacto y de vuelta al catálogo -->
                     <div class="botones-grupo">
                         <a href="contacto.html" class="boton">Reservar o Consultar</a>
                         <a href="catalogo.html" class="boton boton-secundario">Volver al Catálogo</a>
@@ -49,8 +64,10 @@
             </div>
         </section>
 
+        <!-- Tabla comparativa de ediciones, plataformas, disponibilidad y precios -->
         <section>
             <h3>Ediciones y Precios Orientativos</h3>
+            <!-- .tabla-envoltura permite desplazamiento horizontal en pantallas pequeñas -->
             <div class="tabla-envoltura">
                 <table>
                     <thead>
@@ -83,6 +100,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
+                            <!-- colspan="3" une las tres primeras columnas para mostrar el resumen a la derecha -->
                             <td colspan="3">Precio base de partida (Edición Estándar)</td>
                             <td>59,99 €</td>
                         </tr>
@@ -91,9 +109,12 @@
             </div>
         </section>
 
+        <!-- Sección multimedia con el tráiler oficial incrustado en 16:9 -->
         <section>
             <h3>Tráiler Oficial: Inazuma Eleven: Victory Road</h3>
             <p>Avance oficial de <strong>Inazuma Eleven: Victory Road</strong> publicado por LEVEL-5.</p>
+
+            <!-- Contenedor adaptable 16:9 definido en estilos.css -->
             <div class="video-contenedor">
                 <iframe
                     src="https://www.youtube.com/embed/g8MDQRe5b7s"
@@ -102,14 +123,19 @@
                     allowfullscreen
                 ></iframe>
             </div>
+
+            <!-- Enlace alternativo por si el reproductor embebido no carga en algún entorno -->
             <p class="ayuda-campo">
                 Si no carga el reproductor incrustado, puedes verlo directamente en YouTube:
                 <a href="http://www.youtube.com/watch?v=g8MDQRe5b7s" target="_blank" rel="noopener noreferrer">Inazuma Eleven: Victory Road – Final Trailer 1</a>.
             </p>
         </section>
+    </main>
 
+    <!-- Botón flotante que sube hasta #top -->
     <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
 
+    <!-- Pie de página común -->
     <footer>
         <p>Raimon Retro Store &copy; 2026. </p>
         <p><a href="../index.html">Inicio</a> | <a href="catalogo.html">Catálogo</a> | <a href="contacto.html">Contacto</a></p>

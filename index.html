@@ -4,19 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Raimon Retro Store | Compra y Venta de Juegos Inazuma Eleven</title>
+    <!-- Como index.html está en la raíz, enlazamos estilos.css directamente (sin ../) -->
     <link rel="stylesheet" href="estilos.css">
 </head>
+<!-- id="top" sirve de ancla para el botón flotante "↑ Arriba" y la clase "pagina-inicio" aplica estilos propios -->
 <body id="top" class="pagina-inicio">
 
+    <!-- Cabecera común de la tienda -->
     <header>
         <div class="marca">
-        <a href="index.html">
-        <img src="img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store">
-        </a>
-        <h1>Raimon Retro Store</h1>
+            <!-- Al pulsar el logo volvemos a la propia página de inicio -->
+            <a href="index.html">
+                <!-- Ruta relativa desde la raíz hacia la carpeta img -->
+                <img src="img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store">
+            </a>
+            <h1>Raimon Retro Store</h1>
         </div>
+
+        <!-- Menú de navegación principal: desde la raíz debemos entrar a la carpeta pages/ -->
         <nav aria-label="Navegación principal">
             <ul>
+                <!-- La clase "activo" resalta la página en la que estamos -->
                 <li><a href="index.html" class="activo">Inicio</a></li>
                 <li><a href="pages/catalogo.html">Catálogo</a></li>
                 <li><a href="pages/detalle-1.html">Destacado JAP</a></li>
@@ -26,37 +34,47 @@
         </nav>
     </header>
 
+    <!-- Contenido principal de la portada -->
     <main>
-        <!-- Sección Hero -->
+        <!-- Sección Hero: bloque de bienvenida con texto a la izquierda e imagen destacada a la derecha -->
         <section class="hero">
             <div class="hero-contenido">
                 <h2>¡El fútbol al rojo vivo en tu colección!</h2>
                 <p>Bienvenido a <strong>Raimon Retro Store</strong>, la plataforma de referencia en compra, venta y tasación de videojuegos de la saga <strong>Inazuma Eleven</strong> de LEVEL-5.</p>
                 <p>Aquí encontrarás desde los cartuchos legendarios de Nintendo DS y 3DS hasta las entregas más recientes y raras de Japón y Europa.</p>
+
+                <!-- Botones principales de llamada a la acción (corregida la barra / en pages/...) -->
                 <div class="botones-grupo">
-                    <a href="pages catalogo.html" class="boton">Explorar Catálogo (20+ Juegos)</a>
-                    <a href="pages contacto.html" class="boton boton-secundario">Vender o Tasar Juego</a>
+                    <a href="pages/catalogo.html" class="boton">Explorar Catálogo (20+ Juegos)</a>
+                    <a href="pages/contacto.html" class="boton boton-secundario">Vender o Tasar Juego</a>
                 </div>
             </div>
+
+            <!-- Imagen principal del banner -->
             <div class="hero-imagen">
                 <img src="img/hero-banner.jpg" alt="Equipos de Inazuma Eleven en plena acción de supertécnicas">
             </div>
         </section>
 
-        <!-- Resumen de lo que ofrece la web -->
+        <!-- Bloque de resumen en 3 tarjetas con accesos directos a las secciones de la web -->
         <section class="resumen-seccion">
             <h2>¿Qué encontrarás en Raimon Retro Store?</h2>
             <div class="resumen-grid">
+                <!-- Tarjeta 1: acceso al catálogo -->
                 <div class="resumen-tarjeta">
                     <h3>Catálogo Completo</h3>
                     <p>Más de 20 títulos listados con plataforma, estado, región y valoración en tiempo real.</p>
                     <a href="pages/catalogo.html" class="enlace-interno">Ver catálogo →</a>
                 </div>
+
+                <!-- Tarjeta 2: acceso a los juegos destacados -->
                 <div class="resumen-tarjeta">
                     <h3>Artículos Destacados</h3>
                     <p>Fichas técnicas exclusivas de rarezas y lanzamientos estrella como Victory Road y Chrono Stones.</p>
                     <a href="pages/detalle-1.html" class="enlace-interno">Ver destacados →</a>
                 </div>
+
+                <!-- Tarjeta 3: acceso al formulario de contacto -->
                 <div class="resumen-tarjeta">
                     <h3>Compra y Tasación</h3>
                     <p>¿Tienes cartuchos repetidos o quieres vender tu colección? Te ofrecemos tasación inmediata.</p>
@@ -65,7 +83,7 @@
             </div>
         </section>
 
-        <!-- Información oficial externa -->
+        <!-- Sección con enlaces externos oficiales (target="_blank" los abre en una pestaña nueva) -->
         <section class="enlace-externo-caja">
             <h2>Enlaces oficiales de la Saga</h2>
             <p>Mantente al día con las noticias de LEVEL-5 sobre nuevos lanzamientos y torneos oficiales:</p>
@@ -76,10 +94,12 @@
         </section>
     </main>
 
+    <!-- Botón flotante que desplaza la página hasta el inicio (#top) -->
     <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
 
+    <!-- Pie de página común con enlaces rápidos desde la raíz -->
     <footer>
-        <p>Raimon Retro Store &copy; 2026. </p>
+        <p>Raimon Retro Store &copy; 2026.</p>
         <p><a href="index.html">Inicio</a> | <a href="pages/catalogo.html">Catálogo</a> | <a href="pages/contacto.html">Contacto</a></p>
     </footer>
 

@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | Raimon Retro Store</title>
+    <!-- Subimos un nivel (../) porque catalogo.html está dentro de /pages/ -->
     <link rel="stylesheet" href="../estilos.css">
 </head>
+<!-- id="top" sirve como destino para el botón flotante "↑ Arriba" -->
 <body id="top">
 
+    <!-- Cabecera común de la tienda -->
     <header>
         <div class="marca">
+            <!-- Vuelve a index.html (en la raíz) -->
             <a href="../index.html">
+                <!-- Logo desde /pages/ hacia /img/ (revisa que el nombre exacto coincida en GitHub) -->
                 <img src="../img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store" width="50" height="50">
             </a>
             <h1>Raimon Retro Store</h1>
         </div>
+
+        <!-- Navegación principal entre index.html y los archivos de /pages/ -->
         <nav aria-label="Navegación principal">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
+                <!-- La clase "activo" marca la página actual en el menú -->
                 <li><a href="catalogo.html" class="activo">Catálogo</a></li>
                 <li><a href="detalle-1.html">Destacado JAP</a></li>
                 <li><a href="detalle-2.html">Destacado EU</a></li>
@@ -26,14 +34,17 @@
         </nav>
     </header>
 
+    <!-- Contenido principal del catálogo -->
     <main>
+        <!-- Introducción de la sección de catálogo -->
         <section class="encabezado-catalogo">
             <h2>Catálogo Completo de Inazuma Eleven</h2>
             <p>Explora nuestra base de datos con 20 títulos disponibles para compra, venta e intercambio. Los elementos marcados con insignia son destacados con análisis detallado.</p>
         </section>
 
+        <!-- Cuadrícula de tarjetas del catálogo (estilo grid en estilos.css) -->
         <div class="catalogo-grid">
-            <!-- 1. DESTACADO 1 -->
+            <!-- 1. DESTACADO 1: enlaza a su ficha detallada (detalle-1.html) -->
             <article class="tarjeta-juego destacado">
                 <div class="etiqueta-destacado">★ DESTACADO JAP</div>
                 <img src="../img/juego-victory-road.jpg" alt="Inazuma Eleven: Victory Road">
@@ -47,10 +58,10 @@
                 </div>
             </article>
 
-            <!-- 2. DESTACADO 2 -->
+            <!-- 2. DESTACADO 2: enlaza a su ficha detallada (detalle-2.html) -->
             <article class="tarjeta-juego destacado">
                 <div class="etiqueta-destacado">★ DESTACADO EU</div>
-                <img src="../img/juego-chrono-stones2.jpg " alt="Inazuma Eleven GO Chrono Stones">
+                <img src="../img/juego-chrono-stones2.jpg" alt="Inazuma Eleven GO Chrono Stones">
                 <div class="tarjeta-contenido">
                     <h3>IE GO Chrono Stones: Trueno / Llamarada</h3>
                     <p class="plataforma">Nintendo 3DS</p>
@@ -61,7 +72,7 @@
                 </div>
             </article>
 
-            <!-- 3 -->
+            <!-- 3: entrega clásica de Nintendo DS con insignia de estado -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven 1.jpg" alt="Inazuma Eleven 1">
                 <div class="tarjeta-contenido">
@@ -74,7 +85,7 @@
                 </div>
             </article>
 
-            <!-- 4 -->
+            <!-- 4: entrega 2 (edición Tormenta de Fuego) -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven 2 tormenta de fuego.jpg" alt="Inazuma Eleven 2: Tormenta de Fuego">
                 <div class="tarjeta-contenido">
@@ -87,7 +98,7 @@
                 </div>
             </article>
 
-            <!-- 5 -->
+            <!-- 5: entrega 2 (edición Ventisca Eterna) -->
             <article class="tarjeta-juego">
                 <img src="../img/inazuma eleven 2 ventisca eterna.jpg" alt="Inazuma Eleven 2: Ventisca Eterna">
                 <div class="tarjeta-contenido">
@@ -100,7 +111,7 @@
                 </div>
             </article>
 
-            <!-- 6 -->
+            <!-- 6: entrega 3 (Rayo Celeste), marcada como agotado -->
             <article class="tarjeta-juego">
                 <img src="../img/inazuma eleven 3 rayo celeste.jpg" alt="Inazuma Eleven 3: Rayo Celeste">
                 <div class="tarjeta-contenido">
@@ -113,7 +124,7 @@
                 </div>
             </article>
 
-            <!-- 7 -->
+            <!-- 7: entrega 3 (Fuego Explosivo) -->
             <article class="tarjeta-juego">
                 <img src="../img/inazuma eleven 3 fuego explosivo.jpg" alt="Inazuma Eleven 3: Fuego Explosivo">
                 <div class="tarjeta-contenido">
@@ -126,7 +137,7 @@
                 </div>
             </article>
 
-            <!-- 8 -->
+            <!-- 8: entrega 3 (La amenaza del Ogro) -->
             <article class="tarjeta-juego">
                 <img src="../img/inazuma eleven 3 la amenaza del ogro.jpg" alt="Inazuma Eleven 3: ¡La amenaza del Ogro!">
                 <div class="tarjeta-contenido">
@@ -139,7 +150,7 @@
                 </div>
             </article>
 
-            <!-- 9 -->
+            <!-- 9: Inazuma Eleven GO: Luz -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven go luz.jpg" alt="Inazuma Eleven GO: Luz">
                 <div class="tarjeta-contenido">
@@ -152,7 +163,7 @@
                 </div>
             </article>
 
-            <!-- 10 -->
+            <!-- 10: Inazuma Eleven GO: Sombra -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven go sombra.jpg" alt="Inazuma Eleven GO: Sombra">
                 <div class="tarjeta-contenido">
@@ -165,7 +176,7 @@
                 </div>
             </article>
 
-            <!-- 11 -->
+            <!-- 11: Inazuma Eleven Strikers para Wii -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven strikers.jpg" alt="Inazuma Eleven Strikers">
                 <div class="tarjeta-contenido">
@@ -178,7 +189,7 @@
                 </div>
             </article>
 
-            <!-- 12 -->
+            <!-- 12: Inazuma Eleven Strikers 2012 Xtreme -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven strikers 2012 xtreme.jpg" alt="Inazuma Eleven Strikers 2012 Xtreme">
                 <div class="tarjeta-contenido">
@@ -191,7 +202,7 @@
                 </div>
             </article>
 
-            <!-- 13 -->
+            <!-- 13: Inazuma Eleven GO Strikers 2013 -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven go strikers 2013.jpg" alt="Inazuma Eleven GO Strikers 2013">
                 <div class="tarjeta-contenido">
@@ -204,7 +215,7 @@
                 </div>
             </article>
 
-            <!-- 14 -->
+            <!-- 14: Inazuma Eleven GO Galaxy: Big Bang -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven go galaxy big bang.jpg" alt="Inazuma Eleven GO Galaxy: Big Bang">
                 <div class="tarjeta-contenido">
@@ -217,7 +228,7 @@
                 </div>
             </article>
 
-            <!-- 15 -->
+            <!-- 15: Inazuma Eleven GO Galaxy: Supernova -->
             <article class="tarjeta-juego">
                 <img src="../img/Inazuma eleven go galaxy supernova.jpg" alt="Inazuma Eleven GO Galaxy: Supernova">
                 <div class="tarjeta-contenido">
@@ -230,7 +241,7 @@
                 </div>
             </article>
 
-            <!-- 16 -->
+            <!-- 16: Recopilatorio 1-2-3!! Endou Mamoru Densetsu -->
             <article class="tarjeta-juego">
                 <img src="../img/endou 1-2-3.jpg" alt="Inazuma Eleven 1-2-3!! Endou Mamoru Densetsu">
                 <div class="tarjeta-contenido">
@@ -242,9 +253,13 @@
                     <span class="badge disponible">Disponible</span>
                 </div>
             </article>
+        </div>
+    </main>
 
-            <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
+    <!-- Botón flotante para volver arriba (#top) -->
+    <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
 
+    <!-- Pie de página común -->
     <footer>
         <p>Raimon Retro Store &copy; 2026.</p>
         <p><a href="../index.html">Inicio</a> | <a href="catalogo.html">Catálogo</a> | <a href="contacto.html">Contacto</a></p>

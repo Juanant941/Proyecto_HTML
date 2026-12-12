@@ -1,672 +1,548 @@
-/* ==========================================================================
-   RAIMON RETRO STORE - HOJA DE ESTILOS GLOBAL (HTML5 + CSS3 PURO)
-   ========================================================================== */
+/* RAIMON RETRO STORE - ESTILOS GLOBALES (HTML5 + CSS3 PURO) */
 
-/* --------------------------------------------------------------------------
-   1. VARIABLES DE COLOR Y MEDIDAS (PALETA INSPIRADA EN RAIMON)
-   -------------------------------------------------------------------------- */
+/* Paleta de colores, bordes, sombras y velocidad de transición en variables */
 :root {
-  --azul-raimon: #0f2c59;      /* Azul principal de la equipación Raimon */
-  --azul-oscuro: #081833;      /* Azul profundo para fondos oscuros y pie */
-  --amarillo-rayo: #facc15;    /* Amarillo brillante para acentos y activos */
-  --amarillo-oscuro: #eab308;  /* Dorado para bordes destacados */
-  --rojo-acento: #dc2626;      /* Rojo para estados activos o alertas */
-  --fondo: #f4f7fb;            /* Fondo base claro */
-  --superficie: #ffffff;       /* Fondo blanco de tarjetas y paneles */
-  --texto: #0f172a;            /* Color principal de lectura */
-  --texto-suave: #475569;      /* Texto secundario o descriptivo */
-  --borde: #cbd5e1;            /* Borde neutro para cajas y tablas */
-  --radio: 8px;                /* Redondeado estándar de componentes */
-  --sombra: 0 6px 18px rgba(15, 44, 89, 0.1);
-  --trans-rapida: 0.2s ease;   /* Transición ágil para botones y enlaces */
-  --trans-media: 0.3s ease;    /* Transición suave para tarjetas e imágenes */
+  --azul: #0f2c59; /* Azul principal Raimon */
+  --azul-oscuro: #081833; /* Azul oscuro para fondos/pie */
+  --amarillo: #facc15; /* Amarillo rayo para acentos y activos */
+  --dorado: #eab308; /* Dorado para bordes destacados */
+  --rojo: #dc2626; /* Rojo para alertas, estados activos o botones secundarios */
+  --fondo: #f4f7fb; /* Fondo base claro */
+  --blanco: #ffffff; /* Superficie blanca */
+  --texto: #0f172a; /* Color de texto principal */
+  --suave: #475569; /* Color de texto secundario */
+  --borde: #cbd5e1; /* Color de bordes */
+  --radio: 8px; /* Redondeado general */
+  --sombra: 0 6px 18px rgba(15, 44, 89, 0.1); /* Sombra suave */
+  --trans: 0.2s ease; /* Duración de animaciones/transiciones */
 }
 
-/* --------------------------------------------------------------------------
-   2. AJUSTES BASE Y FONDO GENERAL
-   -------------------------------------------------------------------------- */
+/* Scroll suave y border-box en el documento */
 html {
-  scroll-behavior: smooth; /* Desplazamiento suave al pulsar enlaces ancla */
-  box-sizing: border-box;
+  scroll-behavior: smooth; /* Desplazamiento suave en enlaces internos (#top) */
+  box-sizing: border-box; /* Base para el cálculo de cajas */
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: inherit; /* Evita que padding o border aumenten el ancho total */
+/* Incluye padding y borde dentro del ancho/alto de todos los elementos */
+*, *::before, *::after {
+  box-sizing: inherit;
 }
 
+/* Estilo base del cuerpo y fondo con imagen y velo claro */
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--texto);
-  line-height: 1.6;
-  background-color: var(--fondo);
-  /* Capa clara semitransparente sobre hero-banner.jpg para mantener buen contraste */
-  background-image:
-    linear-gradient(rgba(244, 247, 251, 0.90), rgba(244, 247, 251, 0.92)),
-    url("../img/hero-banner.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  margin: 0; /* Sin margen exterior */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* Fuente del sistema */
+  color: var(--texto); /* Texto legible */
+  line-height: 1.6; /* Espaciado entre líneas */
+  background:
+    linear-gradient(rgba(244, 247, 251, 0.90), rgba(244, 247, 251, 0.92)), /* Capa clara sobre la foto */
+    url("../img/hero-banner.jpg") center / cover fixed no-repeat var(--fondo); /* Imagen de fondo fija */
 }
 
-img,
-video,
-iframe {
-  max-width: 100%;
-  display: block; /* Evita huecos inferiores típicos de imágenes en línea */
+/* Evita que imágenes, vídeos o iframes desborden o dejen hueco abajo */
+img, video, iframe {
+  max-width: 100%; /* Nunca supera el ancho del padre */
+  display: block; /* Comportamiento de bloque */
 }
 
-/* --------------------------------------------------------------------------
-   3. CABECERA, LOGO Y BARRA DE NAVEGACIÓN
-   -------------------------------------------------------------------------- */
+/* Cabecera fija arriba (sticky) con franja amarilla */
 header {
-  background-color: var(--azul-raimon);
-  color: #ffffff;
-  border-bottom: 4px solid var(--amarillo-rayo);
-  position: sticky; /* Mantiene el menú accesible al hacer scroll */
-  top: 0;
-  z-index: 100;
+  position: sticky; /* Se queda visible al hacer scroll */
+  top: 0; /* Pegada al borde superior */
+  z-index: 100; /* Por encima de las tarjetas */
+  background: var(--azul); /* Fondo azul Raimon */
+  color: var(--blanco); /* Texto blanco */
+  border-bottom: 4px solid var(--amarillo); /* Línea inferior amarilla */
 }
 
+/* Contenedor de logo y título */
 .marca {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.65rem 1.25rem 0.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
+  max-width: 1200px; /* Ancho máximo */
+  margin: 0 auto; /* Centrado horizontal */
+  padding: 0.65rem 1.25rem 0.25rem; /* Relleno interior */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* En columna */
+  align-items: center; /* Centrado horizontal */
+  gap: 0.35rem; /* Separación entre logo y título */
 }
 
+/* Enlace del logo */
 .marca a {
-  display: inline-block;
-  width: 100%;
-  max-width: 420px; /* Limita el ancho para que el logo no se estire en exceso */
-  border-radius: var(--radio);
-  overflow: hidden;
-  transition: transform var(--trans-rapida);
+  width: 100%; /* Ocupa el ancho disponible */
+  max-width: 420px; /* Límite máximo de ancho */
+  border-radius: var(--radio); /* Esquinas redondeadas */
+  overflow: hidden; /* Recorta lo que sobresalga */
+  transition: transform var(--trans); /* Animación suave al interactuar */
 }
 
-.marca a:hover {
-  transform: scale(1.02);
-}
+/* Ligero zoom al pasar el ratón por el logo */
+.marca a:hover { transform: scale(1.02); }
 
-.marca a:active {
-  transform: scale(0.98);
-}
+/* Ligera reducción al pulsar el logo */
+.marca a:active { transform: scale(0.98); }
 
+/* Imagen del logo dentro de la cabecera */
 .marca img {
-  width: 100%;
-  height: 52px;       /* Altura compacta para no recortar el título */
-  margin: 0 auto;
-  object-fit: contain; /* Muestra el logo completo sin recortar */
-  border-radius: var(--radio);
+  width: 100%; /* Ancho completo del enlace */
+  height: 52px; /* Altura fija compacta */
+  margin: 0 auto; /* Centrada */
+  object-fit: contain; /* Muestra el logo entero sin recortarlo */
 }
 
+/* Título principal de la marca */
 .marca h1 {
-  margin: 0;
-  font-size: 1.35rem;
-  color: var(--amarillo-rayo);
-  text-align: center;
+  margin: 0; /* Sin margen extra */
+  font-size: 1.35rem; /* Tamaño del título */
+  color: var(--amarillo); /* Color amarillo */
+  text-align: center; /* Centrado */
 }
 
+/* Contenedor del menú de navegación */
 nav {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.4rem 1.25rem 0.85rem;
+  max-width: 1200px; /* Ancho máximo */
+  margin: 0 auto; /* Centrado */
+  padding: 0.4rem 1.25rem 0.85rem; /* Espaciado interior */
 }
 
+/* Lista horizontal adaptable de enlaces del menú */
 nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  list-style: none; /* Sin viñetas */
+  margin: 0; /* Sin margen */
+  padding: 0; /* Sin relleno */
+  display: flex; /* Fila flexible */
+  flex-wrap: wrap; /* Salta de línea en pantallas estrechas */
+  justify-content: center; /* Centrados */
+  gap: 0.5rem; /* Separación entre botones del menú */
 }
 
+/* Cada enlace de navegación */
 nav a {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radio);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-  transition:
-    background-color var(--trans-rapida),
-    color var(--trans-rapida),
-    transform var(--trans-rapida);
+  display: inline-block; /* Permite padding y transformaciones */
+  padding: 0.45rem 0.9rem; /* Tamaño del botón de menú */
+  border-radius: var(--radio); /* Bordes redondeados */
+  color: var(--blanco); /* Texto blanco */
+  text-decoration: none; /* Sin subrayado */
+  font-weight: 600; /* Seminegrita */
+  transition: background-color var(--trans), color var(--trans), transform var(--trans); /* Transición suave */
 }
 
-nav a:hover {
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
+/* Enlace al pasar el ratón o página activa */
+nav a:hover, nav a.activo {
+  background: var(--amarillo); /* Fondo amarillo */
+  color: var(--azul-oscuro); /* Texto oscuro para contraste */
 }
 
+/* Enlace justo al hacer clic */
 nav a:active {
-  background-color: var(--rojo-acento);
-  color: #ffffff;
-  transform: scale(0.96);
+  background: var(--rojo); /* Fondo rojo */
+  color: var(--blanco); /* Texto blanco */
+  transform: scale(0.96); /* Ligera pulsación */
 }
 
-nav a.activo {
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-}
-
-/* --------------------------------------------------------------------------
-   4. CONTENEDOR PRINCIPAL Y SECCIONES GENERALES
-   -------------------------------------------------------------------------- */
+/* Contenedor principal centrado */
 main {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1.25rem;
+  max-width: 1200px; /* Ancho máximo de lectura */
+  margin: 2rem auto; /* Separación vertical y centrado */
+  padding: 0 1.25rem; /* Margen lateral en móviles */
 }
 
-main section,
-.encabezado-catalogo {
-  background-color: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: var(--sombra);
+/* Tarjetas/cajas contenedoras de cada sección */
+main section, .encabezado-catalogo {
+  background: rgba(255, 255, 255, 0.95); /* Blanco casi opaco */
+  border: 1px solid var(--borde); /* Borde gris suave */
+  border-radius: var(--radio); /* Esquinas redondeadas */
+  padding: 1.5rem; /* Espaciado interior */
+  margin-bottom: 1.5rem; /* Separación entre secciones */
+  box-shadow: var(--sombra); /* Sombra suave */
 }
 
-h2,
-h3 {
-  margin-top: 0;
-  color: var(--azul-raimon);
+/* Títulos secundarios de sección */
+h2, h3 {
+  margin-top: 0; /* Quita margen superior por defecto */
+  color: var(--azul); /* Color azul Raimon */
 }
 
-/* --------------------------------------------------------------------------
-   5. PÁGINA PRINCIPAL (HERO, RESUMEN Y ENLACES EXTERNOS)
-   -------------------------------------------------------------------------- */
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
+/* Disposición flexible común para bloques de inicio, botones y detalle */
+.hero, .resumen-grid, .botones-grupo, .detalle-cabecera, .galeria-grid {
+  display: flex; /* Flexbox */
+  flex-wrap: wrap; /* Adaptable en pantallas pequeñas */
+  gap: 1.25rem; /* Separación entre elementos */
 }
 
-.hero-contenido {
-  flex: 1 1 340px;
-}
+/* Alineación vertical centrada y mayor separación en el hero */
+.hero { align-items: center; gap: 1.5rem; }
 
-.hero-imagen {
-  flex: 1 1 320px;
-}
+/* Columna de texto del hero */
+.hero-contenido { flex: 1 1 340px; }
 
+/* Columna de imagen del hero */
+.hero-imagen { flex: 1 1 320px; }
+
+/* Imagen destacada del hero */
 .hero-imagen img {
-  width: 100%;
-  border-radius: var(--radio);
-  border: 2px solid var(--amarillo-rayo);
-  transition: transform var(--trans-media);
+  width: 100%; /* Ancho completo de su columna */
+  border-radius: var(--radio); /* Bordes redondeados */
+  border: 2px solid var(--amarillo); /* Marco amarillo */
+  transition: transform var(--trans); /* Animación al pasar el ratón */
 }
 
-.hero-imagen img:hover {
-  transform: scale(1.02);
-}
+/* Zoom suave en la imagen del hero */
+.hero-imagen img:hover { transform: scale(1.02); }
 
-.botones-grupo {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
+/* Ajuste de separación y margen superior en grupos de botones */
+.botones-grupo { gap: 0.75rem; margin-top: 1rem; }
 
-.resumen-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-
+/* Tarjetas de resumen en la página principal */
 .resumen-tarjeta {
-  flex: 1 1 250px;
-  background-color: var(--fondo);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition:
-    transform var(--trans-media),
-    border-color var(--trans-rapida),
-    box-shadow var(--trans-media);
+  flex: 1 1 250px; /* Ancho adaptable */
+  background: var(--fondo); /* Fondo gris muy claro */
+  border: 1px solid var(--borde); /* Borde suave */
+  border-radius: var(--radio); /* Esquinas redondeadas */
+  padding: 1.15rem; /* Espaciado interior */
+  display: flex; /* Columna flexible */
+  flex-direction: column; /* Elementos en vertical */
+  justify-content: space-between; /* Empuja el enlace al fondo */
+  transition: transform var(--trans), border-color var(--trans), box-shadow var(--trans); /* Transición suave */
 }
 
+/* Elevación de la tarjeta de resumen al pasar el ratón */
 .resumen-tarjeta:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: var(--azul-raimon);
-  box-shadow: var(--sombra);
+  transform: translateY(-4px); /* Sube 4px */
+  border-color: var(--azul); /* Resalta el borde */
+  box-shadow: var(--sombra); /* Refuerza la sombra */
 }
 
-.enlace-externo-caja ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
+/* Lista de enlaces externos oficiales */
+.enlace-externo-caja ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
 
-.enlace-externo-caja li {
-  margin-bottom: 0.4rem;
-}
+/* Separación entre cada enlace externo */
+.enlace-externo-caja li { margin-bottom: 0.4rem; }
 
-/* --------------------------------------------------------------------------
-   6. CATÁLOGO DE JUEGOS Y TARJETAS DESTACADAS
-   -------------------------------------------------------------------------- */
-.encabezado-catalogo p {
-  margin: 0;
-  color: var(--texto);
-}
+/* Sin margen inferior en el párrafo del encabezado del catálogo */
+.encabezado-catalogo p { margin: 0; }
 
+/* Cuadrícula flexible de tarjetas del catálogo */
 .catalogo-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: stretch;
+  display: flex; /* Flexbox */
+  flex-wrap: wrap; /* Múltiples filas */
+  gap: 1.5rem; /* Separación entre tarjetas */
+  align-items: stretch; /* Misma altura por fila */
 }
 
+/* Tarjeta de cada juego en el catálogo */
 .tarjeta-juego {
-  flex: 1 1 250px;
-  max-width: 360px;
-  background-color: rgba(255, 255, 255, 0.97);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  padding: 1rem;
-  box-shadow: var(--sombra);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition:
-    transform var(--trans-media),
-    box-shadow var(--trans-media),
-    border-color var(--trans-rapida);
+  flex: 1 1 250px; /* Base adaptable */
+  max-width: 360px; /* Tope de ancho */
+  background: rgba(255, 255, 255, 0.97); /* Fondo blanco */
+  border: 1px solid var(--borde); /* Borde neutro */
+  border-radius: var(--radio); /* Esquinas redondeadas */
+  padding: 1rem; /* Espaciado interior */
+  box-shadow: var(--sombra); /* Sombra suave */
+  display: flex; /* Columna flexible */
+  flex-direction: column; /* Contenido en vertical */
+  justify-content: space-between; /* Distribuye el contenido */
+  transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans); /* Transición */
 }
 
+/* Efecto hover en las tarjetas del catálogo */
 .tarjeta-juego:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 12px 24px rgba(15, 44, 89, 0.16);
-  border-color: var(--azul-raimon);
+  transform: translateY(-4px) scale(1.02); /* Sube y amplía ligeramente */
+  border-color: var(--azul); /* Borde azul */
 }
 
-.tarjeta-juego:active {
-  transform: scale(0.99);
-}
-
-/* Estilo especial para juegos destacados (JAP / EU) */
+/* Estilo especial para tarjetas destacadas (JAP y EU) */
 .tarjeta-juego.destacado {
-  border: 2px solid var(--amarillo-oscuro);
-  background-color: #fffef5;
+  border: 2px solid var(--dorado); /* Marco dorado más grueso */
+  background: #fffef5; /* Tono crema suave */
 }
 
-.tarjeta-juego.destacado:hover {
-  border-color: var(--rojo-acento);
-}
+/* Borde rojo al pasar el ratón sobre una tarjeta destacada */
+.tarjeta-juego.destacado:hover { border-color: var(--rojo); }
 
+/* Insignia tipo píldora para destacar juegos */
 .etiqueta-destacado {
-  display: inline-block;
-  align-self: flex-start;
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-  font-weight: 800;
-  font-size: 0.78rem;
-  letter-spacing: 0.03em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--amarillo-oscuro);
-  margin-bottom: 0.65rem;
+  display: inline-block; /* En línea con padding */
+  align-self: flex-start; /* Alineada a la izquierda */
+  background: var(--amarillo); /* Fondo amarillo */
+  color: var(--azul-oscuro); /* Texto oscuro */
+  font-weight: 800; /* Negrita fuerte */
+  font-size: 0.78rem; /* Tamaño compacto */
+  padding: 0.25rem 0.65rem; /* Relleno de la píldora */
+  border-radius: 999px; /* Forma redondeada */
+  border: 1px solid var(--dorado); /* Borde dorado */
+  margin-bottom: 0.65rem; /* Separación inferior */
 }
 
+/* Portada del juego dentro de cada tarjeta */
 .tarjeta-juego img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 0.8rem;
-  border: 1px solid var(--borde);
-  transition: transform var(--trans-media);
+  width: 100%; /* Ancho completo */
+  height: 170px; /* Altura uniforme */
+  object-fit: cover; /* Recorta proporcionalmente sin deformar */
+  border-radius: 6px; /* Bordes redondeados */
+  margin-bottom: 0.8rem; /* Separación con el texto */
+  border: 1px solid var(--borde); /* Borde fino */
 }
 
-.tarjeta-juego:hover img {
-  transform: scale(1.02);
-}
-
+/* Contenedor interno de texto de cada tarjeta */
 .tarjeta-contenido {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
+  display: flex; /* Columna flexible */
+  flex-direction: column; /* En vertical */
+  flex: 1 1 auto; /* Ocupa el espacio restante */
 }
 
-.tarjeta-contenido h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.08rem;
-  color: var(--azul-raimon);
-}
+/* Título de cada juego */
+.tarjeta-contenido h3 { margin: 0 0 0.45rem; font-size: 1.08rem; }
 
-.tarjeta-contenido p {
-  margin: 0.2rem 0;
-  font-size: 0.93rem;
-}
+/* Párrafos descriptivos de cada tarjeta */
+.tarjeta-contenido p { margin: 0.2rem 0; font-size: 0.93rem; }
 
-.plataforma {
-  font-weight: 600;
-}
+/* Plataforma y valoración en seminegrita */
+.plataforma, .valoracion { font-weight: 600; }
 
-.tipo {
-  color: var(--texto-suave);
-}
+/* Tipo/género en color secundario */
+.tipo { color: var(--suave); }
 
-.valoracion {
-  font-weight: 600;
-}
-
+/* Precio empujado abajo y destacado */
 .precio {
-  margin-top: auto;
-  padding-top: 0.65rem;
-  font-size: 1.15rem !important;
-  font-weight: 800;
-  color: var(--azul-raimon);
+  margin-top: auto; /* Se pega abajo dentro de la tarjeta */
+  padding-top: 0.65rem; /* Separación superior */
+  font-size: 1.15rem !important; /* Tamaño destacado */
+  font-weight: 800; /* Negrita fuerte */
+  color: var(--azul); /* Color azul Raimon */
 }
 
+/* Botón de ver ficha en tarjetas destacadas */
 .boton-tarjeta {
-  display: inline-block;
-  margin-top: 0.65rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: var(--radio);
-  background-color: var(--azul-raimon);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  transition:
-    background-color var(--trans-rapida),
-    color var(--trans-rapida),
-    transform var(--trans-rapida);
+  display: inline-block; /* Bloque en línea */
+  margin-top: 0.65rem; /* Separación superior */
+  padding: 0.55rem 0.95rem; /* Relleno del botón */
+  border-radius: var(--radio); /* Bordes redondeados */
+  background: var(--azul); /* Fondo azul */
+  color: var(--blanco); /* Texto blanco */
+  font-weight: 700; /* Negrita */
+  text-decoration: none; /* Sin subrayado */
+  text-align: center; /* Texto centrado */
+  transition: background-color var(--trans), color var(--trans), transform var(--trans); /* Transición */
 }
 
+/* Botón de tarjeta al pasar el ratón */
 .boton-tarjeta:hover {
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-  transform: translateY(-2px);
+  background: var(--amarillo); /* Cambia a amarillo */
+  color: var(--azul-oscuro); /* Texto oscuro */
+  transform: translateY(-2px); /* Pequeño salto arriba */
 }
 
+/* Botón de tarjeta al hacer clic */
 .boton-tarjeta:active {
-  background-color: var(--rojo-acento);
-  color: #ffffff;
-  transform: scale(0.96);
+  background: var(--rojo); /* Cambia a rojo */
+  color: var(--blanco); /* Texto blanco */
+  transform: scale(0.96); /* Ligera pulsación */
 }
 
-/* Insignias de stock */
+/* Base para etiquetas de estado (Disponible / Agotado) */
 .badge {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 0.65rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  display: inline-block; /* En línea con padding */
+  align-self: flex-start; /* Alineada a la izquierda */
+  margin-top: 0.65rem; /* Separación superior */
+  padding: 0.25rem 0.65rem; /* Relleno */
+  border-radius: 6px; /* Bordes redondeados */
+  font-size: 0.82rem; /* Texto pequeño */
+  font-weight: 700; /* Negrita */
 }
 
-.badge.disponible {
-  background-color: #dcfce7;
-  color: #166534;
-}
+/* Estado disponible (verde) */
+.badge.disponible { background: #dcfce7; color: #166534; }
 
-.badge.agotado {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
+/* Estado agotado (rojo) */
+.badge.agotado { background: #fee2e2; color: #991b1b; }
 
-/* --------------------------------------------------------------------------
-   7. PÁGINAS DE DETALLE (FICHA TÉCNICA, GALERÍA Y TABLAS)
-   -------------------------------------------------------------------------- */
-.detalle-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
+/* Espaciado y alineación en la cabecera de las páginas de detalle */
+.detalle-cabecera { gap: 1.5rem; align-items: flex-start; }
 
-.detalle-portada {
-  flex: 1 1 280px;
-  max-width: 380px;
-}
+/* Columna de la portada en la ficha detallada */
+.detalle-portada { flex: 1 1 280px; max-width: 380px; }
 
-.detalle-portada img {
-  width: 100%;
-  border-radius: var(--radio);
-  border: 2px solid var(--amarillo-oscuro);
-}
+/* Imagen de portada en detalle */
+.detalle-portada img { width: 100%; border-radius: var(--radio); border: 2px solid var(--dorado); }
 
-.detalle-info {
-  flex: 1 1 340px;
-}
+/* Columna de información técnica en detalle */
+.detalle-info { flex: 1 1 340px; }
 
-.galeria-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
+/* Imágenes de galería (si se usan) */
 .galeria-grid img {
-  flex: 1 1 220px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: var(--radio);
-  border: 1px solid var(--borde);
-  transition: transform var(--trans-media);
+  flex: 1 1 220px; /* Ancho adaptable */
+  height: 160px; /* Altura uniforme */
+  object-fit: cover; /* Recorte proporcional */
+  border-radius: var(--radio); /* Bordes redondeados */
+  border: 1px solid var(--borde); /* Borde suave */
 }
 
-.galeria-grid img:hover {
-  transform: scale(1.03);
+/* Contenedor adaptable 16:9 para vídeos de YouTube */
+.video-contenedor {
+  width: 100%; /* Ancho completo */
+  max-width: 820px; /* Ancho máximo cómodo */
+  aspect-ratio: 16 / 9; /* Proporción panorámica de vídeo */
+  margin-top: 1rem; /* Separación superior */
+  border-radius: var(--radio); /* Bordes redondeados */
+  overflow: hidden; /* Recorta esquinas del iframe */
+  border: 2px solid var(--dorado); /* Marco dorado */
+  box-shadow: var(--sombra); /* Sombra suave */
+  background: var(--azul-oscuro); /* Fondo mientras carga */
 }
 
-/* Tablas estructuradas con thead, tbody y tfoot */
-.tabla-envoltura {
-  overflow-x: auto; /* Evita desbordes en pantallas estrechas */
-  margin-top: 1rem;
+/* El iframe ocupa todo el contenedor 16:9 sin borde propio */
+.video-contenedor iframe { width: 100%; height: 100%; border: 0; }
+
+/* Scroll horizontal si la tabla no cabe en pantallas estrechas */
+.tabla-envoltura { overflow-x: auto; margin-top: 1rem; }
+
+/* Tabla de ediciones y precios */
+table { width: 100%; border-collapse: collapse; background: var(--blanco); }
+
+/* Cabecera de la tabla */
+thead { background: var(--azul); color: var(--blanco); }
+
+/* Celdas de cabecera y cuerpo */
+th, td { padding: 0.75rem 0.9rem; border: 1px solid var(--borde); text-align: left; }
+
+/* Filas pares alternas para mejorar lectura */
+tbody tr:nth-child(even) { background: var(--fondo); }
+
+/* Resalta la fila bajo el cursor */
+tbody tr:hover { background: #fef9c3; }
+
+/* Pie de tabla para totales o precios base */
+tfoot { background: #e2e8f0; font-weight: 700; color: var(--azul-oscuro); }
+
+/* Contenedor vertical del formulario de contacto */
+.formulario-contacto { display: flex; flex-direction: column; gap: 1rem; max-width: 680px; }
+
+/* Cada campo del formulario (etiqueta + control + ayuda) */
+.campo-grupo { display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Etiquetas de los campos */
+label { font-weight: 700; color: var(--azul); }
+
+/* Campos input, select y textarea */
+input, select, textarea {
+  width: 100%; /* Ancho completo */
+  padding: 0.65rem 0.8rem; /* Espaciado interior */
+  font-family: inherit; /* Misma tipografía que el resto de la web */
+  font-size: 0.96rem; /* Tamaño legible */
+  color: var(--texto); /* Color del texto */
+  background: var(--blanco); /* Fondo blanco */
+  border: 1.5px solid var(--borde); /* Borde visible */
+  border-radius: var(--radio); /* Bordes redondeados */
+  transition: border-color var(--trans), box-shadow var(--trans); /* Transición al enfocar */
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--superficie);
+/* Resaltado al enfocar un campo */
+input:focus, select:focus, textarea:focus {
+  outline: none; /* Quita el outline por defecto */
+  border-color: var(--azul); /* Borde azul */
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35); /* Halo amarillo suave */
 }
 
-thead {
-  background-color: var(--azul-raimon);
-  color: #ffffff;
-}
-
-th,
-td {
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--borde);
-  text-align: left;
-}
-
-tbody tr:nth-child(even) {
-  background-color: var(--fondo);
-}
-
-tbody tr:hover {
-  background-color: #fef9c3; /* Resaltado amarillo suave al pasar el ratón */
-}
-
-tfoot {
-  background-color: #e2e8f0;
-  font-weight: 700;
-  color: var(--azul-oscuro);
-}
-
-/* --------------------------------------------------------------------------
-   8. FORMULARIO DE CONTACTO Y VALIDACIÓN (HTML5 + REGEX)
-   -------------------------------------------------------------------------- */
-.formulario-contacto {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 680px;
-}
-
-.campo-grupo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-label {
-  font-weight: 700;
-  color: var(--azul-raimon);
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 0.65rem 0.8rem;
-  font-family: inherit;
-  font-size: 0.96rem;
-  color: var(--texto);
-  background-color: var(--superficie);
-  border: 1.5px solid var(--borde);
-  border-radius: var(--radio);
-  transition:
-    border-color var(--trans-rapida),
-    box-shadow var(--trans-rapida);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--azul-raimon);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
-}
-
-/* Indicadores visuales de validación cuando el campo ha sido interactuado */
+/* Borde verde cuando el campo rellenado es válido */
 input:valid:not(:placeholder-shown),
 textarea:valid:not(:placeholder-shown) {
   border-color: #15803d;
 }
 
+/* Borde y fondo rojizo si el campo es inválido tras salir de él */
 input:invalid:not(:placeholder-shown):not(:focus),
 textarea:invalid:not(:placeholder-shown):not(:focus) {
-  border-color: var(--rojo-acento);
-  background-color: #fef2f2;
+  border-color: var(--rojo);
+  background: #fef2f2;
 }
 
-.ayuda-campo {
-  font-size: 0.84rem;
-  color: var(--texto-suave);
-}
+/* Texto de ayuda o requisito debajo de los campos */
+.ayuda-campo { font-size: 0.84rem; color: var(--suave); }
 
-/* --------------------------------------------------------------------------
-   9. ENLACES, BOTONES Y BOTÓN FLOTANTE "VOLVER ARRIBA"
-   -------------------------------------------------------------------------- */
-a {
-  color: var(--azul-raimon);
-  transition: color var(--trans-rapida);
-}
+/* Enlaces generales del contenido */
+a { color: var(--azul); transition: color var(--trans); }
 
-a:hover {
-  color: var(--rojo-acento);
-}
+/* Enlaces al pasar el ratón */
+a:hover { color: var(--rojo); }
 
-a:active {
-  color: var(--amarillo-oscuro);
-}
+/* Enlaces al hacer clic */
+a:active { color: var(--dorado); }
 
+/* Botón principal */
 .boton {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
-  border: none;
-  border-radius: var(--radio);
-  background-color: var(--azul-raimon);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--trans-rapida),
-    color var(--trans-rapida),
-    transform var(--trans-rapida);
+  display: inline-block; /* En línea con padding */
+  padding: 0.65rem 1.2rem; /* Relleno cómodo */
+  border: none; /* Sin borde extra */
+  border-radius: var(--radio); /* Bordes redondeados */
+  background: var(--azul); /* Fondo azul */
+  color: var(--blanco); /* Texto blanco */
+  font-weight: 700; /* Negrita */
+  text-decoration: none; /* Sin subrayado */
+  cursor: pointer; /* Manita al pasar por encima */
+  transition: background-color var(--trans), color var(--trans), transform var(--trans); /* Transición */
 }
 
+/* Botón principal al pasar el ratón */
 .boton:hover {
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
-  transform: translateY(-2px);
+  background: var(--amarillo); /* Fondo amarillo */
+  color: var(--azul-oscuro); /* Texto oscuro */
+  transform: translateY(-2px); /* Pequeño levantamiento */
 }
 
+/* Botón principal al hacer clic */
 .boton:active {
-  background-color: var(--rojo-acento);
-  color: #ffffff;
-  transform: scale(0.96);
+  background: var(--rojo); /* Fondo rojo */
+  color: var(--blanco); /* Texto blanco */
+  transform: scale(0.96); /* Ligera pulsación */
 }
 
-.boton-secundario {
-  background-color: var(--rojo-acento);
-}
+/* Variante roja para botones secundarios (como restablecer o tasación) */
+.boton-secundario { background: var(--rojo); }
 
+/* Botón flotante fijo abajo a la derecha para volver a #top */
 .volver-arriba {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 1.5rem;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  background-color: var(--azul-raimon);
-  color: var(--amarillo-rayo);
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--sombra);
-  transition:
-    transform var(--trans-media),
-    background-color var(--trans-rapida),
-    color var(--trans-rapida);
+  position: fixed; /* Fijo en pantalla */
+  right: 1.5rem; /* Separación derecha */
+  bottom: 1.5rem; /* Separación inferior */
+  padding: 0.65rem 1rem; /* Relleno */
+  border-radius: 999px; /* Forma de pastilla */
+  background: var(--azul); /* Fondo azul */
+  color: var(--amarillo); /* Texto amarillo */
+  font-weight: 700; /* Negrita */
+  text-decoration: none; /* Sin subrayado */
+  box-shadow: var(--sombra); /* Sombra suave */
+  transition: transform var(--trans), background-color var(--trans), color var(--trans); /* Transición */
 }
 
+/* Botón flotante al pasar el ratón */
 .volver-arriba:hover {
-  transform: translateY(-6px);
-  background-color: var(--amarillo-rayo);
-  color: var(--azul-oscuro);
+  transform: translateY(-6px); /* Sube un poco más */
+  background: var(--amarillo); /* Fondo amarillo */
+  color: var(--azul-oscuro); /* Texto oscuro */
 }
 
+/* Botón flotante al hacer clic */
 .volver-arriba:active {
-  transform: translateY(-2px) scale(0.95);
-  background-color: var(--rojo-acento);
-  color: #ffffff;
+  transform: translateY(-2px) scale(0.95); /* Pulsación */
+  background: var(--rojo); /* Fondo rojo */
+  color: var(--blanco); /* Texto blanco */
 }
 
-/* --------------------------------------------------------------------------
-   10. PIE DE PÁGINA
-   -------------------------------------------------------------------------- */
+/* Pie de página */
 footer {
-  margin-top: 3rem;
-  padding: 1.5rem 1.25rem;
-  background-color: var(--azul-oscuro);
-  color: #e2e8f0;
-  text-align: center;
-  border-top: 3px solid var(--amarillo-rayo);
+  margin-top: 3rem; /* Separación superior respecto al contenido */
+  padding: 1.5rem 1.25rem; /* Relleno interior */
+  background: var(--azul-oscuro); /* Fondo azul oscuro */
+  color: #e2e8f0; /* Texto claro */
+  text-align: center; /* Centrado */
+  border-top: 3px solid var(--amarillo); /* Línea superior amarilla */
 }
 
-footer p {
-  margin: 0.25rem 0;
-}
+/* Párrafos dentro del pie de página */
+footer p { margin: 0.25rem 0; }
 
-footer a {
-  color: var(--amarillo-rayo);
-  text-decoration: none;
-  font-weight: 600;
-}
+/* Enlaces dentro del pie de página */
+footer a { color: var(--amarillo); text-decoration: none; font-weight: 600; }
 
-footer a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
+/* Enlaces del pie al pasar el ratón */
+footer a:hover { color: var(--blanco); text-decoration: underline; }

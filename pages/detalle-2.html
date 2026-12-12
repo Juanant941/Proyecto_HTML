@@ -4,17 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destacado EU: IE GO Chrono Stones | Raimon Retro Store</title>
+    <!-- Subimos un nivel (../) porque detalle-2.html está dentro de /pages/ -->
     <link rel="stylesheet" href="../estilos.css">
 </head>
+<!-- id="top" sirve de ancla para el botón flotante "↑ Arriba" -->
 <body id="top">
 
+    <!-- Cabecera común de la tienda -->
     <header>
         <div class="marca">
+            <!-- Vuelve a la portada principal en la raíz -->
             <a href="../index.html">
+                <!-- Logo desde /pages/ hacia /img/ -->
                 <img src="../img/inazuma-eleven-logo.png" alt="Logo Raimon Retro Store">
             </a>
             <h1>Raimon Retro Store</h1>
         </div>
+
+        <!-- Navegación principal; "activo" resalta esta ficha dentro de /pages/ -->
         <nav aria-label="Navegación principal">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
@@ -26,14 +33,20 @@
         </nav>
     </header>
 
+    <!-- Contenido principal de la ficha destacada europea -->
     <main>
+        <!-- Bloque principal con insignia, portada y datos de la edición EU -->
         <section>
             <span class="etiqueta-destacado">★ DESTACADO EU</span>
             <h2>Inazuma Eleven GO Chrono Stones: Trueno / Llamarada</h2>
+
+            <!-- Contenedor de dos columnas: portada a la izquierda y ficha a la derecha -->
             <div class="detalle-cabecera">
                 <div class="detalle-portada">
                     <img src="../img/juego-chrono-stones2.jpg" alt="Portada de Inazuma Eleven GO Chrono Stones">
                 </div>
+
+                <!-- Información de plataforma, región, mecánica, valoración y botones -->
                 <div class="detalle-info">
                     <p><strong>Plataforma:</strong> Nintendo 3DS (PAL / EUR)</p>
                     <p><strong>Región / Edición:</strong> Versión Europea (textos en español)</p>
@@ -41,6 +54,8 @@
                     <p><strong>Valoración:</strong> ⭐ 9.5/10</p>
                     <p class="precio">Desde 45,00 €</p>
                     <p>Arion Sherwind viaja a través de distintas épocas históricas para reunir a los doce elegidos y salvar el fútbol con mecánicas como la fusión Mixi Max y las armaduras de Espíritu Guerrero.</p>
+
+                    <!-- Accesos rápidos para contactar o volver al catálogo -->
                     <div class="botones-grupo">
                         <a href="contacto.html" class="boton">Solicitar Compra o Tasación</a>
                         <a href="catalogo.html" class="boton boton-secundario">Volver al Catálogo</a>
@@ -49,8 +64,10 @@
             </div>
         </section>
 
+        <!-- Tabla de versiones europeas, contenido, estado y precio -->
         <section>
             <h3>Versiones y Estado de Colección (EU)</h3>
+            <!-- .tabla-envoltura permite hacer scroll horizontal en pantallas estrechas -->
             <div class="tabla-envoltura">
                 <table>
                     <thead>
@@ -83,6 +100,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
+                            <!-- colspan="3" combina tres columnas para mostrar el precio base a la derecha -->
                             <td colspan="3">Precio base individual (Edición Llamarada EUR)</td>
                             <td>45,00 €</td>
                         </tr>
@@ -91,9 +109,12 @@
             </div>
         </section>
 
+        <!-- Sección multimedia con el tráiler incrustado en 16:9 -->
         <section>
             <h3>Tráiler de Lanzamiento: Inazuma Eleven GO Chrono Stones</h3>
             <p>Avance de <strong>Inazuma Eleven GO Chrono Stones: Trueno y Llamarada</strong> para Nintendo 3DS.</p>
+
+            <!-- Contenedor adaptable 16:9 definido en estilos.css -->
             <div class="video-contenedor">
                 <iframe
                     src="https://www.youtube.com/embed/RE5z5413VHE"
@@ -102,14 +123,19 @@
                     allowfullscreen
                 ></iframe>
             </div>
+
+            <!-- Enlace directo a YouTube como alternativa si el reproductor embebido no carga -->
             <p class="ayuda-campo">
                 Si no carga el reproductor incrustado, puedes verlo directamente en YouTube:
                 <a href="http://www.youtube.com/watch?v=RE5z5413VHE" target="_blank" rel="noopener noreferrer">Inazuma Eleven GO Chrono Stones Trueno y Llamarada - Trailer de lanzamiento (Nintendo 3DS)</a>.
             </p>
         </section>
+    </main>
 
+    <!-- Botón flotante para volver arriba (#top) -->
     <a href="#top" class="volver-arriba" aria-label="Volver arriba">↑ Arriba</a>
 
+    <!-- Pie de página común -->
     <footer>
         <p>Raimon Retro Store &copy; 2026.</p>
         <p><a href="../index.html">Inicio</a> | <a href="catalogo.html">Catálogo</a> | <a href="contacto.html">Contacto</a></p>
